@@ -1,0 +1,21 @@
+{
+  "lane": "Lane 2 - Refresh / Content Opportunity Scoring",
+  "partition": "month=2026-03",
+  "rows_total": 18010,
+  "clients_total": 25,
+  "base_rate_full": 0.1155,
+  "holdout_rows": 3152,
+  "holdout_clients": 7,
+  "holdout_base_rate": 0.1155,
+  "dummy_holdout_ap": 0.1155,
+  "baseline_holdout_ap": 0.1708,
+  "baseline_holdout_roc_auc": 0.6792,
+  "baseline_holdout_p10": 0.2,
+  "baseline_holdout_p20": 0.15,
+  "baseline_holdout_p50": 0.12,
+  "baseline_full_ap": 0.2578,
+  "baseline_full_roc_auc": 0.7622,
+  "baseline_full_p10": 0.6,
+  "baseline_full_p20": 0.5,
+  "baseline_full_p50": 0.48
+}
