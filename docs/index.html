@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Which Page-1 Pages Decay Next? Predicting Organic Search Drops Across 78.8M Daily Records</title>
+  <style>
+    :root {
+      --bg: #fcfbfd;
+      --surface: #ffffff;
+      --ink: #182026;
+      --muted: #52606d;
+      --accent: #5e3c99;
+      --accent-soft: #f2eef9;
+      --green: #1b7f4b;
+      --green-soft: #eaf6ef;
+      --border: #e4e7eb;
+      --max-w: 880px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+    header {
+      background: linear-gradient(135deg, #22163b 0%, #4b2e83 100%);
+      color: #ffffff;
+      padding: 3.2rem 1.25rem 2.6rem;
+    }
+    .wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #d8c8f7;
+      margin-bottom: 0.65rem;
+    }
+    h1 {
+      margin: 0 0 0.85rem;
+      font-size: clamp(1.75rem, 3.3vw, 2.5rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      font-size: 0.92rem;
+      color: #e6dff5;
+    }
+    .meta a { color: #ffffff; text-decoration: underline; }
+    nav.toc {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.25rem;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    nav.toc .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.1rem;
+      font-size: 0.85rem;
+    }
+    nav.toc a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    nav.toc a:hover { color: var(--accent); }
+    main {
+      padding: 2rem 1.25rem 4rem;
+    }
+    section {
+      margin-bottom: 2.7rem;
+    }
+    h2 {
+      font-size: 1.45rem;
+      margin: 0 0 0.85rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--accent-soft);
+      color: #22163b;
+    }
+    h3 {
+      font-size: 1.08rem;
+      margin: 1.35rem 0 0.5rem;
+      color: #2f234d;
+    }
+    p { margin: 0 0 0.95rem; }
+    ul, ol { margin: 0 0 1rem; padding-left: 1.35rem; }
+    li { margin-bottom: 0.4rem; }
+    .abstract-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 1.25rem 1.4rem;
+      box-shadow: 0 2px 10px rgba(24, 32, 38, 0.04);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 0.9rem;
+      margin: 1.25rem 0 0.5rem;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.95rem 1.05rem;
+    }
+    .kpi .val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+    .kpi .val.green { color: var(--green); }
+    .kpi .lbl {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+    .callout {
+      background: var(--accent-soft);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    .callout.green { background: var(--green-soft); }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0 1.2rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 0.62rem 0.8rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: #f6f4fa;
+      font-weight: 700;
+      color: #22163b;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    figure {
+      margin: 1.35rem 0 1.65rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+    }
+    figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+    }
+    figcaption {
+      margin-top: 0.65rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    code {
+      background: #f1eff6;
+      padding: 0.12rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.88em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .pill.green { background: var(--green-soft); color: var(--green); }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.8rem 1.25rem 3rem;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    footer a { color: var(--accent); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="kicker">Search Intelligence Research Paper · Lane 2: Refresh / Content Opportunity Scoring</div>
+      <h1>Which Page-1 Web Pages Decay Next? Predicting Short-Term Organic Search Drops Across 78.8M Daily Records</h1>
+      <div class="meta">
+        <span><strong>Author:</strong> Murad Lodhi</span>
+        <span><strong>Dataset:</strong> FlyRank ML Internship Warehouse (v20260703)</span>
+        <span><strong>Repository:</strong> <a href="https://github.com/muradlodhi/flyrank">github.com/muradlodhi/flyrank</a></span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Table of contents">
+    <div class="wrap">
+      <a href="#abstract">Abstract</a>
+      <a href="#intro">Introduction</a>
+      <a href="#data">Data</a>
+      <a href="#methodology">Methodology</a>
+      <a href="#results">Results</a>
+      <a href="#limitations">Limitations</a>
+      <a href="#recommendations">Recommendations</a>
+      <a href="#reproducibility">Reproducibility</a>
+      <a href="#acknowledgments">Acknowledgments</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section id="abstract">
+      <h2>Abstract</h2>
+      <div class="abstract-box">
+        <p style="margin-bottom:0;">
+          Which existing Page-1 web pages are most likely to experience a near-term drop in search impressions, and how should resource-constrained editorial teams prioritize them for refresh?
+          Using Google Search Console (GSC), Google Analytics 4 (GA4), and content metadata from the 78.8M-row FlyRank warehouse release (<code>month=2026-03</code>, <code>month=2026-04</code>, and a sealed <code>month=2026-06</code> blind test), we framed Page-1 decay (&gt;20% daily impression drop while holding positions 1–10) as a binary classification task evaluated primarily by Average Precision (PR-AUC).
+          After auditing unseen-client generalization and removing a cross-system GA4-availability distortion that flipped 1,985 March labels, a 10-feature regularized Logistic Regression model beat both a frozen rule baseline and tree ensembles across 5-fold <code>GroupKFold</code> (0.2133 vs. 0.1905–0.2007 AP) and blind April out-of-time validation (0.5057 vs. 0.4442 rule baseline and 0.2122 base rate).
+          In a once-only blind evaluation on sealed June 2026 (50,712 items across 38 clients, 18.26% base rate), every learned model outperformed the frozen rule (0.3370 Logistic Regression and 0.3464 Random Forest vs. 0.3291 rule), separating high-risk Page-1 refresh tiers (~34.5%–35.1% observed decline) from low-risk passive monitoring (9.94%).
+          These calibrated decision-support scores anchor a human-reviewed content refresh playbook with explicit non-causal limits, drift triggers, and no-go automation boundaries.
+        </p>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="val">78.8M</div><div class="lbl">Daily search rows queried via DuckDB over <code>hf://</code></div></div>
+        <div class="kpi"><div class="val green">0.5057</div><div class="lbl">Blind April OOT Average Precision (2.38&times; base rate)</div></div>
+        <div class="kpi"><div class="val green">0.337–0.346</div><div class="lbl">Sealed June 2026 AP vs. 0.329 rule &amp; 0.183 base rate</div></div>
+        <div class="kpi"><div class="val">1,985</div><div class="lbl">Distorted March labels caught &amp; fixed during leakage audit</div></div>
+      </div>
+    </section>
+
+    <section id="intro">
+      <h2>1. Introduction &amp; Problem Statement</h2>
+      <p>
+        Across multi-client content inventories spanning tens of thousands of URLs, human editorial bandwidth is tightly capped: teams can substantively review roughly <strong>25–50 pages per sprint</strong> (or 200–500 per month). Without calibrated triage, editors risk spending hours updating stable content while high-visibility Page-1 pages quietly lose search exposure.
+      </p>
+      <p>
+        Common SEO heuristics fail this triage test. On our March 2026 warehouse slice (<code>18,010</code> actionable items), raw impression volume actually ran <strong>opposite</strong> to Page-1 decay risk: high-volume pages (<code>5,000+</code> impressions) suffered fewer Page-1 declines (<strong>6.69%</strong>, <code>n=1,375</code>) than modest-volume pages (<strong>14.85%</strong> at <code>100–250</code> impressions, <code>n=5,280</code>) because ultra-high-impression pages often rank on Pages 2–3. Meanwhile, CTR inside Page 1 stayed largely flat (<strong>21.82%–22.89%</strong>).
+      </p>
+      <div class="callout">
+        <strong>Error-cost asymmetry:</strong> False positives waste scarce writer/editor hours on stable pages; false negatives leave high-exposure Page-1 assets unreviewed while organic traffic compounds downward. Our objective is strictly <strong>decision-support prioritization</strong>, not causal attribution.
+      </div>
+    </section>
+
+    <section id="data">
+      <h2>2. Data &amp; Scope</h2>
+      <p>
+        We used the pseudonymized FlyRank warehouse release (<code>FlyRank/internship-warehouse</code>, build <code>v20260703</code>), queried remotely via DuckDB without downloading the full 78.8M-row table:
+      </p>
+      <ul>
+        <li><code>fact_content_daily_performance</code> (78,835,655 rows; <code>report_date &times; client_hash_id &times; content_hash_id</code>), using mid-panel months <code>2026-03</code> (train) and <code>2026-04</code> (out-of-time development).</li>
+        <li><code>fact_content_daily_performance_sample</code> (11,694,072 rows; sealed <code>2026-06-01</code> to <code>2026-06-30</code>), kept completely untouched until final blind evaluation.</li>
+        <li><code>dim_clients</code> (104 clients) and <code>dim_content</code> (519,606 content items) for panel-history verification and immutable creation dates.</li>
+      </ul>
+
+      <h3>Key Data Hygiene Fix &amp; Exclusions</h3>
+      <p>
+        During our Week-6 validation audit, we discovered that gating <code>H2</code> outcome rows on <code>ga4_data_available IS TRUE</code> turned temporary late-March GA4 outages into artificial GSC impression drops, flipping <strong>1,985 out of 18,010 March labels</strong> (<code>11.55%</code> &rarr; <code>1.91%</code>). Decoupling GSC outcome measurement (<code>gsc_data_available IS TRUE</code>) from <code>H1</code> GA4 feature gating (<code>ga4_data_available IS TRUE</code>) eliminated that distortion.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Partition &amp; Role</th><th>Feature Window (H1)</th><th>Outcome Window (H2)</th><th class="num">Actionable Items</th><th class="num">Clients</th><th class="num">Positives</th><th class="num">Base Rate</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>month=2026-03</code> (Train)</td><td>Mar 1–15, 2026</td><td>Mar 16–31, 2026</td><td class="num">29,736</td><td class="num">26</td><td class="num">3,053</td><td class="num">10.27%</td></tr>
+            <tr><td><code>month=2026-04</code> (OOT Dev)</td><td>Apr 1–15, 2026</td><td>Apr 16–30, 2026</td><td class="num">46,034</td><td class="num">34</td><td class="num">9,769</td><td class="num">21.22%</td></tr>
+            <tr><td><code>month=2026-06</code> (Sealed Test)</td><td>Jun 1–15, 2026</td><td>Jun 16–30, 2026</td><td class="num">50,712</td><td class="num">38</td><td class="num">9,261</td><td class="num">18.26%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <strong>Deliberately excluded:</strong> <code>dim_content.content_updated_date</code> and <code>last_optimized_date</code> (mutable snapshot dates overwritten on later edits: <code>382,794</code> of <code>519,606</code> items updated after <code>2026-03-15</code>), <code>fact_content_query_90d</code> (90-day window overlapping final months), and all pseudonymous hashes/client names/raw queries from model features.
+      </p>
+    </section>
+
+    <section id="methodology">
+      <h2>3. Methodology</h2>
+      <ul>
+        <li><strong>Target (<code>high_impact_p1_decline</code>):</strong> Equal to <code>1</code> when daily GSC impression rate drops &gt;20% from <code>H1</code> to <code>H2</code> (<code>imp_rate_h2 &lt; 0.8 &times; imp_rate_h1</code>) <em>and</em> the page retains Page-1 visibility in <code>H2</code> (<code>0 &lt; avg_pos_h2 &lt;= 10</code>).</li>
+        <li><strong>10 Pre-Cutoff Features (<code>H1</code> only):</strong> <code>log_imp_h1</code>, <code>ctr_h1</code>, <code>avg_pos_h1</code>, <code>on_page1_h1</code>, <code>has_sub1_pos_h1</code> (flag for <code>0 &lt; avg_pos &lt; 1.0</code> Discover/SERP artifacts), <code>log_sessions_h1</code>, <code>engagement_rate_h1</code>, <code>scroll_rate_h1</code>, <code>active_days_h1</code>, and immutable <code>content_age_days_h1</code>.</li>
+        <li><strong>Frozen Week-4 Rule Baseline:</strong> <code>0.50 * on_page1 * pos_proximity + 0.35 * on_page1 * (age &gt;= 365) + 0.15 * on_page1 * (ctr &lt; 0.5%)</code>.</li>
+        <li><strong>Validation &amp; Leakage Protocol:</strong> Evaluated across (a) naive random row splits vs. grouped unseen-client splits (<code>GroupShuffleSplit</code> &amp; 5-fold <code>GroupKFold</code>), (b) blind out-of-time April 2026 (including <code>8</code> unseen clients), and (c) once-only blind evaluation on sealed June 2026 trained on March + April (<code>75,770</code> rows). Deliberately injecting an <code>H2</code> ratio column jumped AP from <code>0.2291 &rarr; 0.5492</code> before removal, confirming leak sensitivity.</li>
+      </ul>
+    </section>
+
+    <section id="results">
+      <h2>4. Results (Model vs. Baseline)</h2>
+      <p>
+        When pages from the same client leaked across a naive random row split in March, deeper trees looked strongest (<code>0.3048–0.3215</code> AP vs. <code>0.2776</code> LR), only to collapse by <strong>10.2–11.0 percentage points</strong> when entire clients were held out. Regularized <strong>Logistic Regression</strong> held first place across grouped March and out-of-time April; on the two-month-trained Sealed June blind test (where <code>32</code> of <code>38</code> clients overlapped March–April), all four learned models outperformed the frozen Week-4 rule.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th class="num">W5 Rand AP<br/><small>(base 0.116)</small></th>
+              <th class="num">W5 Grp AP<br/><small>(base 0.116)</small></th>
+              <th class="num">Clean Mar GKF5<br/><small>(base 0.103)</small></th>
+              <th class="num">Apr OOT AP<br/><small>(base 0.212)</small></th>
+              <th class="num">Sealed Jun AP<br/><small>(base 0.183)</small></th>
+              <th class="num">Sealed Jun AUC</th>
+              <th class="num">Jun P@50</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>LogisticRegression (scaled)</strong></td><td class="num">0.2776</td><td class="num"><strong>0.2291</strong></td><td class="num"><strong>0.2133</strong></td><td class="num"><strong>0.5057</strong></td><td class="num">0.3370</td><td class="num">0.7709</td><td class="num">0.44</td></tr>
+            <tr><td>RandomForest (200 trees, d=8)</td><td class="num"><strong>0.3215</strong></td><td class="num">0.1934</td><td class="num">0.1905</td><td class="num">0.4567</td><td class="num"><strong>0.3464</strong></td><td class="num"><strong>0.7782</strong></td><td class="num"><strong>0.52</strong></td></tr>
+            <tr><td>HistGradientBoosting (d=4)</td><td class="num">0.3163</td><td class="num">0.1977</td><td class="num">0.2007</td><td class="num">0.4380</td><td class="num">0.3396</td><td class="num">0.7721</td><td class="num"><strong>0.52</strong></td></tr>
+            <tr><td>DecisionTree (max_depth=3)</td><td class="num">0.2400</td><td class="num">0.1704</td><td class="num">0.1802</td><td class="num">0.3956</td><td class="num">0.3359</td><td class="num">0.7719</td><td class="num">0.30</td></tr>
+            <tr><td>Week-4 Rule Baseline (frozen)</td><td class="num">0.2601</td><td class="num">0.1708</td><td class="num">—</td><td class="num">0.4442</td><td class="num">0.3291</td><td class="num">0.7605</td><td class="num">0.32</td></tr>
+            <tr><td>DummyClassifier (prior)</td><td class="num">0.1155</td><td class="num">0.1155</td><td class="num">0.1027</td><td class="num">0.2122</td><td class="num">0.1826</td><td class="num">0.5000</td><td class="num">0.20</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <em>Unseen-client generalization check:</em> Strictly on brand-new clients absent from training, Logistic Regression achieved <strong>0.5432 AP</strong> (<code>0.7339</code> AUC, base <code>0.3298</code> across <code>8</code> unseen April clients, <code>n=14,028</code>) and <strong>0.2792 AP</strong> (<code>0.6807</code> AUC, base <code>0.1701</code> across <code>6</code> unseen June clients, <code>n=1,405</code>).
+      </p>
+
+      <figure>
+        <img src="img/model_vs_baseline_audit.png" alt="Average Precision comparison of models vs frozen Week-4 rule across March GroupKFold, April out-of-time, and Sealed June 2026." />
+        <figcaption><strong>Takeaway:</strong> Regularized Logistic Regression leads on unseen-client March and April validations (0.213 and 0.506 AP), while all learned models beat the frozen Week-4 rule on the blind Sealed June 2026 test (0.336–0.346 vs. 0.329 AP; 1.85&times;–1.90&times; over the 0.183 base rate).</figcaption>
+      </figure>
+
+      <figure>
+        <img src="img/lr_feature_drivers.png" alt="Standardized Logistic Regression coefficients trained on March and April." />
+        <figcaption><strong>Takeaway:</strong> Stronger prior Page-1 rank (smaller <code>avg_pos_h1</code>, <code>-2.711</code>) and consistent active days (<code>+0.328</code>) increase Page-1 decline risk, while higher session density (<code>-0.207</code>) and CTR (<code>-0.191</code>) associate with greater resilience.</figcaption>
+      </figure>
+    </section>
+
+    <section id="limitations">
+      <h2>5. Limitations &amp; Honest Framing</h2>
+      <ul>
+        <li><strong>Observational, never causal:</strong> High predicted probabilities indicate statistical association with short-term Page-1 impression drops; they do <em>not</em> prove refreshing a URL causes traffic recovery.</li>
+        <li><strong>Active-demand GSC+GA4 selection:</strong> Conditioning on <code>gsc_data_available IS TRUE</code>, <code>ga4_data_available IS TRUE</code> in <code>H1</code>, <code>imp_h1 &gt;= 100</code>, and <code>sess_h1 &gt; 0</code> excludes GSC-only clients and long-tail URLs.</li>
+        <li><strong>Calendar base-rate drift:</strong> Observed decline base rates shifted from <code>10.27%</code> (March) to <code>21.22%</code> (April) to <code>18.26%</code> (June), shifting uncalibrated mean probability (<code>13.96%</code> vs. <code>18.26%</code> in June) and requiring periodic recalibration before applying fixed probability cutoffs.</li>
+        <li><strong>Boundary &amp; SERP-artifact edge cases:</strong> Pages slipping past position <code>10</code> in <code>H2</code> become <code>0</code> under our strict Page-1 target despite losing traffic, and <code>0 &lt; avg_pos &lt; 1.0</code> rows reflect Discover/image SERP artifacts that require human inspection.</li>
+      </ul>
+    </section>
+
+    <section id="recommendations">
+      <h2>6. Ranked Recommendations (Editorial Action Playbook)</h2>
+      <p>
+        We convert model probabilities and pre-cutoff diagnostic signals into five non-overlapping operational archetypes. Evaluated blind on Sealed June 2026 (<code>50,712</code> items), Tier 1 and Tier 2 Page-1 cohorts isolate <strong>~34.5%–35.1%</strong> observed decline rates (~<code>1.9&times;</code> the <code>18.26%</code> base rate) while routing <strong>66.5%</strong> of inventory into passive monitoring (<strong>9.94%</strong> decline rate).
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Priority Tier</th><th>Archetype</th><th>Action &amp; Reason Code</th><th class="num">June Pages</th><th class="num">Observed Rate</th><th class="num">H1 Impressions</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="pill green">Tier 1 — Immediate</span></td><td><code>established_page1_at_risk</code></td><td><code>priority_page1_refresh</code> (<code>page1_established_high_risk</code>)</td><td class="num">1,179</td><td class="num">34.61%</td><td class="num">3.37M</td></tr>
+            <tr><td><span class="pill green">Tier 1 — Immediate</span></td><td><code>page1_ctr_or_eng_gap</code></td><td><code>refresh_and_review_ctr</code> (<code>page1_ctr_eng_high_risk</code>)</td><td class="num">9,056</td><td class="num">34.50%</td><td class="num">18.78M</td></tr>
+            <tr><td><span class="pill">Tier 2 — Human Gate</span></td><td><code>sub1_serp_artifact</code></td><td><code>manual_serp_check</code> (<code>sub1_serp_artifact_check</code>)</td><td class="num">7</td><td class="num">57.14%</td><td class="num">41.4K</td></tr>
+            <tr><td><span class="pill">Tier 2 — Editorial</span></td><td><code>page1_elevated_watch</code></td><td><code>refresh_watch</code> (<code>page1_elevated_risk</code>)</td><td class="num">6,771</td><td class="num">35.08%</td><td class="num">19.46M</td></tr>
+            <tr><td>Tier 3 — Monitor</td><td><code>stable_or_deep_inventory</code></td><td><code>monitor</code> (<code>low_risk_monitor</code>)</td><td class="num">33,699</td><td class="num">9.94%</td><td class="num">45.34M</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure>
+        <img src="img/playbook_archetype_precision.png" alt="Observed high-impact Page-1 decline rate and item count across playbook archetypes on Sealed June 2026." />
+        <figcaption><strong>Takeaway:</strong> Playbook tiers cleanly separate elevated Page-1 decay risk (~34.5%–35.1%, plus a 7-page sub-1.0 SERP human-check gate) from two-thirds of the inventory safely left in passive monitoring (9.94%, nearly half the 18.26% June base rate).</figcaption>
+      </figure>
+
+      <h3>Human Review &amp; No-Go Automation Boundaries</h3>
+      <ul>
+        <li><strong>Always human-checked first:</strong> Verify live CMS last-updated dates (since mutable snapshot update dates were excluded from modeling), inspect Discover/carousel SERP artifacts (<code>avg_pos &lt; 1.0</code>), check query-intent shifts, and verify no sibling URL cannibalization exists.</li>
+        <li><strong>Never automated (No-Go List):</strong> No autonomous copy rewrites/publishing, no automated 410 deletions or 301 redirects from 15-day dips, no unreviewed edits on &lt;90-day pages, and no causal client traffic guarantees.</li>
+        <li><strong>Monitoring triggers:</strong> Recalibrate probabilities if <code>|mean_pred_prob - observed_rate| &gt; 8 pp</code> or base rate shifts <code>&gt; &plusmn;8 pp</code>; retrain if rolling AP falls below <code>1.5&times;</code> base rate or the frozen rule baseline.</li>
+      </ul>
+    </section>
+
+    <section id="reproducibility">
+      <h2>7. Reproducibility</h2>
+      <p>
+        Every notebook runs top-to-bottom using <code>SEED = 42</code> (<code>Python 3.12.14</code>, <code>pandas 3.1.1</code>, <code>numpy 2.5.5</code>, <code>scikit-learn 1.9.1</code>, <code>duckdb 2.0.1</code>) against gated Hugging Face Parquet files via <code>HF_TOKEN</code>:
+      </p>
+      <ul>
+        <li><a href="https://github.com/muradlodhi/flyrank/blob/main/work/notebooks/w01_research_question.ipynb">w01_research_question.ipynb</a> — Lane 2 problem &amp; error-cost framing</li>
+        <li><a href="https://github.com/muradlodhi/flyrank/blob/main/work/notebooks/w02_ml_task_framing.ipynb">w02_ml_task_framing.ipynb</a> — Binary classification &amp; Average Precision framing</li>
+        <li><a href="https://github.com/muradlodhi/flyrank/blob/main/work/notebooks/w03_data_contract.ipynb">w03_data_contract.ipynb</a> — DuckDB grain/span/<code>IS TRUE</code> checks &amp; leakage trap</li>
+        <li><a href="https://github.com/muradlodhi/flyrank/blob/main/work/notebooks/w04_baseline_score.ipynb">w04_baseline_score.ipynb</a> — Signal verdicts (<code>OPPOSITE</code> volume, <code>MIXED</code> CTR), frozen rule &amp; top-20 review</li>
+        <li><a href="https://github.com/muradlodhi/flyrank/blob/main/work/notebooks/w05_model.ipynb">w05_model.ipynb</a> — Model comparison, permutation importance &amp; error analysis</li>
+        <li><a href="https://github.com/muradlodhi/flyrank/blob/main/work/notebooks/w06_validation_audit.ipynb">w06_validation_audit.ipynb</a> — Research-paper audit, GA4-in-H2 bug fix &amp; claim rewrites</li>
+        <li><a href="https://github.com/muradlodhi/flyrank/blob/main/work/notebooks/w07_action_playbook.ipynb">w07_action_playbook.ipynb</a> — Action playbook, no-go boundaries &amp; drift triggers</li>
+        <li><a href="https://github.com/muradlodhi/flyrank/blob/main/work/notebooks/capstone.ipynb">capstone.ipynb</a> — Consolidated pipeline &amp; blind Sealed June 2026 evaluation (<a href="https://github.com/muradlodhi/flyrank/blob/main/work/outputs/sealed_june_metrics.json">sealed_june_metrics.json</a>)</li>
+      </ul>
+    </section>
+
+    <section id="acknowledgments">
+      <h2>8. Acknowledgments &amp; Data Credit</h2>
+      <p class="callout green">
+        <strong>Built on the FlyRank ML Internship dataset</strong> — <a href="https://flyrank.ai">https://flyrank.ai</a>.
+        All client and content identifiers remain pseudonymized; no client names, live URLs, private search queries, or credentials appear in this work.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Built on the FlyRank ML Internship dataset (<a href="https://flyrank.ai">flyrank.ai</a>) &middot; Full reproducible repository at <a href="https://github.com/muradlodhi/flyrank">github.com/muradlodhi/flyrank</a>.
+    </div>
+  </footer>
+</body>
+</html>

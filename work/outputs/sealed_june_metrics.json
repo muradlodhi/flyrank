@@ -1,0 +1,164 @@
+{
+  "lane": "Lane 2 - Refresh / Content Opportunity Scoring",
+  "train_window": "month=2026-03 + month=2026-04 (n=75,770)",
+  "sealed_test_partition": "fact_content_daily_performance_sample.parquet (month=2026-06)",
+  "sealed_rows": 50712,
+  "sealed_clients": 38,
+  "sealed_base_rate": 0.1826,
+  "sealed_unseen_clients": {
+    "rows": 1405,
+    "clients": 6,
+    "base_rate": 0.1701,
+    "lr_ap": 0.2792,
+    "lr_roc_auc": 0.6807
+  },
+  "comparison": [
+    {
+      "model": "RandomForest (200 trees, depth=8)",
+      "june_ap": 0.3464,
+      "june_roc_auc": 0.7782,
+      "p_at_50": 0.52,
+      "p_at_200": 0.45,
+      "p_at_500": 0.404
+    },
+    {
+      "model": "HistGradientBoosting (depth=4)",
+      "june_ap": 0.3396,
+      "june_roc_auc": 0.7721,
+      "p_at_50": 0.52,
+      "p_at_200": 0.42,
+      "p_at_500": 0.37
+    },
+    {
+      "model": "LogisticRegression (scaled)",
+      "june_ap": 0.337,
+      "june_roc_auc": 0.7709,
+      "p_at_50": 0.44,
+      "p_at_200": 0.42,
+      "p_at_500": 0.374
+    },
+    {
+      "model": "DecisionTree (max_depth=3)",
+      "june_ap": 0.3359,
+      "june_roc_auc": 0.7719,
+      "p_at_50": 0.3,
+      "p_at_200": 0.265,
+      "p_at_500": 0.28
+    },
+    {
+      "model": "Week-4 Rule Baseline (frozen)",
+      "june_ap": 0.3291,
+      "june_roc_auc": 0.7605,
+      "p_at_50": 0.32,
+      "p_at_200": 0.305,
+      "p_at_500": 0.338
+    },
+    {
+      "model": "DummyClassifier (prior)",
+      "june_ap": 0.1826,
+      "june_roc_auc": 0.5,
+      "p_at_50": 0.2,
+      "p_at_200": 0.175,
+      "p_at_500": 0.152
+    }
+  ],
+  "lr_standardized_coefficients": [
+    {
+      "feature": "avg_pos_h1",
+      "std_coef": -2.7109
+    },
+    {
+      "feature": "active_days_h1",
+      "std_coef": 0.3279
+    },
+    {
+      "feature": "on_page1_h1",
+      "std_coef": 0.248
+    },
+    {
+      "feature": "log_sessions_h1",
+      "std_coef": -0.2073
+    },
+    {
+      "feature": "ctr_h1",
+      "std_coef": -0.1912
+    },
+    {
+      "feature": "content_age_days_h1",
+      "std_coef": -0.0342
+    },
+    {
+      "feature": "scroll_rate_h1",
+      "std_coef": -0.0197
+    },
+    {
+      "feature": "log_imp_h1",
+      "std_coef": 0.0114
+    },
+    {
+      "feature": "engagement_rate_h1",
+      "std_coef": -0.011
+    },
+    {
+      "feature": "has_sub1_pos_h1",
+      "std_coef": 0.0103
+    }
+  ],
+  "sealed_archetype_summary": [
+    {
+      "priority_tier": "Tier 1 - Immediate",
+      "archetype": "established_page1_at_risk",
+      "action_label": "priority_page1_refresh",
+      "reason_code": "page1_established_high_risk",
+      "pages": 1179,
+      "share_pct": 2.3249,
+      "mean_lr_prob": 0.3063,
+      "observed_p1_decline_rate": 0.3461,
+      "total_imp_h1": 3368168.0
+    },
+    {
+      "priority_tier": "Tier 1 - Immediate",
+      "archetype": "page1_ctr_or_eng_gap",
+      "action_label": "refresh_and_review_ctr",
+      "reason_code": "page1_ctr_eng_high_risk",
+      "pages": 9056,
+      "share_pct": 17.8577,
+      "mean_lr_prob": 0.324,
+      "observed_p1_decline_rate": 0.345,
+      "total_imp_h1": 18776583.0
+    },
+    {
+      "priority_tier": "Tier 2 - Editorial",
+      "archetype": "page1_elevated_watch",
+      "action_label": "refresh_watch",
+      "reason_code": "page1_elevated_risk",
+      "pages": 6771,
+      "share_pct": 13.3519,
+      "mean_lr_prob": 0.2265,
+      "observed_p1_decline_rate": 0.3508,
+      "total_imp_h1": 19464481.0
+    },
+    {
+      "priority_tier": "Tier 2 - Human Gate",
+      "archetype": "sub1_serp_artifact",
+      "action_label": "manual_serp_check",
+      "reason_code": "sub1_serp_artifact_check",
+      "pages": 7,
+      "share_pct": 0.0138,
+      "mean_lr_prob": 0.5392,
+      "observed_p1_decline_rate": 0.5714,
+      "total_imp_h1": 41408.0
+    },
+    {
+      "priority_tier": "Tier 3 - Monitor",
+      "archetype": "stable_or_deep_inventory",
+      "action_label": "monitor",
+      "reason_code": "low_risk_monitor",
+      "pages": 33699,
+      "share_pct": 66.4517,
+      "mean_lr_prob": 0.0667,
+      "observed_p1_decline_rate": 0.0994,
+      "total_imp_h1": 45342746.0
+    }
+  ]
+}
