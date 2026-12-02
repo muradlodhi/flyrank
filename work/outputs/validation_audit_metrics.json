@@ -1,0 +1,63 @@
+{
+  "lane": "Lane 2 - Refresh / Content Opportunity Scoring",
+  "seed": 42,
+  "base_rates": {
+    "w05_march": 0.1155,
+    "clean_march": 0.1027,
+    "clean_april_oot": 0.2122,
+    "clean_april_unseen_clients": 0.3298
+  },
+  "unseen_april_lr": {
+    "rows": 14028,
+    "clients": 8,
+    "ap": 0.5432,
+    "roc_auc": 0.7339
+  },
+  "comparison": [
+    {
+      "model": "Week-4 Rule Baseline (frozen)",
+      "w05_random_ap": 0.2601,
+      "w05_grouped_ap": 0.1708,
+      "gap_rand_minus_grp": 0.0893,
+      "clean_mar_gkf5_ap": null,
+      "clean_apr_oot_ap": 0.4442,
+      "clean_apr_oot_auc": 0.8084
+    },
+    {
+      "model": "LogisticRegression",
+      "w05_random_ap": 0.2776,
+      "w05_grouped_ap": 0.2291,
+      "gap_rand_minus_grp": 0.0485,
+      "clean_mar_gkf5_ap": 0.2133,
+      "clean_apr_oot_ap": 0.5057,
+      "clean_apr_oot_auc": 0.8272
+    },
+    {
+      "model": "DecisionTree(d=3)",
+      "w05_random_ap": 0.24,
+      "w05_grouped_ap": 0.1704,
+      "gap_rand_minus_grp": 0.0696,
+      "clean_mar_gkf5_ap": 0.1802,
+      "clean_apr_oot_ap": 0.3956,
+      "clean_apr_oot_auc": 0.7887
+    },
+    {
+      "model": "RandomForest(d=8)",
+      "w05_random_ap": 0.3215,
+      "w05_grouped_ap": 0.1934,
+      "gap_rand_minus_grp": 0.1281,
+      "clean_mar_gkf5_ap": 0.1905,
+      "clean_apr_oot_ap": 0.4567,
+      "clean_apr_oot_auc": 0.8127
+    },
+    {
+      "model": "HistGradientBoosting(d=4)",
+      "w05_random_ap": 0.3163,
+      "w05_grouped_ap": 0.1977,
+      "gap_rand_minus_grp": 0.1186,
+      "clean_mar_gkf5_ap": 0.2007,
+      "clean_apr_oot_ap": 0.438,
+      "clean_apr_oot_auc": 0.8042
+    }
+  ]
+}
